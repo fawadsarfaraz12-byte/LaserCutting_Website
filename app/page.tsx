@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type CSSProperties, type FormEvent } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -64,7 +64,7 @@ export default function HomePage() {
     "--text": siteConfig.brand.foreground,
     "--muted": siteConfig.brand.muted,
     "--accent": siteConfig.brand.accent,
-  } as React.CSSProperties;
+  } as CSSProperties;
 
   return (
     <main style={brandStyle}>
