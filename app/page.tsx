@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type CSSProperties, type FormEvent } from "react";
+import { useEffect, useState, type CSSProperties, type FormEvent } from "react";
 import {
   ArrowDown,
   ArrowRight,
@@ -23,6 +23,30 @@ const serviceIcons = [ScanLine, Layers3, Type, Lightbulb];
 export default function HomePage() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [formMessage, setFormMessage] = useState("");
+
+  // Reveal content as it enters the viewport. Disconnect when the page unmounts.
+  useEffect(() => {
+    const revealItems = document.querySelectorAll<HTMLElement>("[data-reveal]");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      revealItems.forEach((item) => item.classList.add("is-visible"));
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries, currentObserver) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            currentObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.12, rootMargin: "0px 0px -35px 0px" }
+    );
+
+    revealItems.forEach((item) => observer.observe(item));
+    return () => observer.disconnect();
+  }, []);
 
   // Convert the inquiry into a WhatsApp draft. The visitor must press Send in WhatsApp.
   function handleInquiry(event: FormEvent<HTMLFormElement>) {
@@ -123,7 +147,7 @@ export default function HomePage() {
 
       <section className="section services-section" id="services">
         <div className="container">
-          <div className="section-heading">
+          <div className="section-heading" data-reveal>
             <div><p className="eyebrow">01 / WHAT WE DO</p><h2>Solutions built around<br /><em>your vision.</em></h2></div>
             <p className="section-intro">From detailed components to bold business signage, we bring the right tools and hands-on experience to every job.</p>
           </div>
@@ -131,7 +155,7 @@ export default function HomePage() {
             {siteConfig.services.map((service, index) => {
               const Icon = serviceIcons[index];
               return (
-                <article className="service-card" key={service.number}>
+                <article className="service-card" data-reveal key={service.number}>
                   <div className="service-top"><span>{service.number}</span><Icon size={25} strokeWidth={1.5} /></div>
                   <h3>{service.title}</h3>
                   <p>{service.description}</p>
@@ -146,12 +170,12 @@ export default function HomePage() {
 
       <section className="about-section section" id="about">
         <div className="container about-layout">
-          <div className="about-visual">
+          <div className="about-visual" data-reveal>
             <div className="about-visual-grid" />
             <div className="about-stamp"><ShieldCheck size={25} /><span>MADE WITH<br />PRECISION</span></div>
             <div className="about-visual-label">CRAFT · TECHNOLOGY · DETAIL</div>
           </div>
-          <div className="about-copy">
+          <div className="about-copy" data-reveal>
             <p className="eyebrow">02 / {siteConfig.about.eyebrow}</p>
             <h2>{siteConfig.about.heading.split(".")[0]}.<br /><em>{siteConfig.about.heading.split(".").slice(1).join(".").trim()}</em></h2>
             <p>{siteConfig.about.body}</p>
@@ -169,7 +193,7 @@ export default function HomePage() {
           </div>
           <div className="project-grid">
             {siteConfig.projects.map((project, index) => (
-              <article className={`project-card project-${index + 1}`} key={project.number}>
+              <article className={`project-card project-${index + 1}`} data-reveal key={project.number}>
                 <div className="project-art"><span className="project-art-label">PROJECT TYPE / {project.number}</span><div className="project-shape" /><span className="project-art-foot">ILLUSTRATIVE VISUAL</span></div>
                 <div className="project-info"><span>{project.category}</span><h3>{project.title}</h3><p>{project.description}</p><ChevronRight size={18} /></div>
               </article>
@@ -179,7 +203,7 @@ export default function HomePage() {
       </section>
 
       <section className="process-band">
-        <div className="container process-layout">
+        <div className="container process-layout" data-reveal>
           <div><p className="eyebrow">04 / HOW WE WORK</p><h2>From first idea<br />to <em>finished detail.</em></h2></div>
           <div className="process-steps"><div><b>01</b><span>Share your idea</span><p>Tell us about the design, material, size, and quantity.</p></div><div><b>02</b><span>Discuss the details</span><p>We review requirements and clarify the work needed.</p></div><div><b>03</b><span>Move to production</span><p>Once the details are agreed, the project can move forward.</p></div></div>
         </div>
@@ -187,7 +211,7 @@ export default function HomePage() {
 
       <section className="section contact-section" id="contact">
         <div className="container contact-layout">
-          <div className="contact-copy">
+          <div className="contact-copy" data-reveal>
             <p className="eyebrow">05 / START A PROJECT</p>
             <h2>Have a project<br />in <em>mind?</em></h2>
             <p>Share a few details and start a conversation with our team. We will use your information to prepare an inquiry message.</p>
@@ -196,7 +220,7 @@ export default function HomePage() {
             {siteConfig.business.phoneDisplay && <div className="contact-detail"><span>CALL US</span><p>{siteConfig.business.phoneDisplay}</p></div>}
           </div>
 
-          <form className="inquiry-form" onSubmit={handleInquiry}>
+          <form className="inquiry-form" data-reveal onSubmit={handleInquiry}>
             <div className="form-heading"><Sparkles size={18} /><span>PROJECT INQUIRY</span></div>
             <label>Your name<input name="name" type="text" placeholder="Enter your name" autoComplete="name" required /></label>
             <label>Phone number<input name="phone" type="tel" placeholder="03XX XXXXXXX" autoComplete="tel" required /></label>
