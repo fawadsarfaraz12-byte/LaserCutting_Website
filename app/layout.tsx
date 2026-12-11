@@ -5,7 +5,6 @@ import { siteConfig } from "@/data/site";
 export const metadata: Metadata = {
   title: siteConfig.seo.title,
   description: siteConfig.seo.description,
-  metadataBase: new URL("https://example.com"),
   openGraph: {
     title: siteConfig.seo.title,
     description: siteConfig.seo.description,
