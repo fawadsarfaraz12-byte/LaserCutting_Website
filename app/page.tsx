@@ -57,8 +57,17 @@ export default function HomePage() {
     setFormMessage("WhatsApp opened with your inquiry. Please press Send there to submit it.");
   }
 
+  const brandStyle = {
+    "--bg": siteConfig.brand.background,
+    "--panel": siteConfig.brand.surface,
+    "--panel-2": "#202428",
+    "--text": siteConfig.brand.foreground,
+    "--muted": siteConfig.brand.muted,
+    "--accent": siteConfig.brand.accent,
+  } as React.CSSProperties;
+
   return (
-    <main>
+    <main style={brandStyle}>
       <header className="site-header">
         <div className="container nav-wrap">
           <a className="brand" href="#home" aria-label={`${siteConfig.business.name} home`}>
