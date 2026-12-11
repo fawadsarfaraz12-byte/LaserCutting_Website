@@ -24,11 +24,11 @@ export const siteConfig = {
     mapUrl: "",
   },
   brand: {
-    background: "#111315",
-    surface: "#191c1f",
-    accent: "#ff713b",
-    foreground: "#f4f3ef",
-    muted: "#a6aaad",
+    background: "#15191c",
+    surface: "#20262b",
+    accent: "#d97845",
+    foreground: "#f4f1ea",
+    muted: "#aeb5b8",
   },
   navigation: [
     { label: "Home", href: "#home" },
