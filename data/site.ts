@@ -18,24 +18,25 @@ export const siteConfig = {
       "Shop #172, B Road, Liaquatabad, Near Sheesh Mehl Hotel, Karachi, Pakistan",
     // Add the full international WhatsApp number without +, spaces or dashes.
     // Example format only: 923001234567. Do not publish until confirmed by the customer.
-    whatsappNumber: "",
-    phoneDisplay: "",
+    whatsappNumber: "923002234016",
+    phoneDisplay: "0300 2234016",
     email: "",
     mapUrl: "",
   },
   brand: {
-    background: "#111315",
-    surface: "#191c1f",
-    accent: "#ff713b",
-    foreground: "#f4f3ef",
-    muted: "#a6aaad",
+    background: "#1A1A1A",
+    surface: "#242424",
+    accent: "#EC8A2B",
+    secondary: "#EEB445",
+    foreground: "#FFFFFF",
+    muted: "#B7B7B7",
   },
   navigation: [
-    { label: "Home", href: "#home" },
-    { label: "Services", href: "#services" },
-    { label: "About", href: "#about" },
-    { label: "Projects", href: "#projects" },
-    { label: "Contact", href: "#contact" },
+    { label: "Home", href: "/" },
+    { label: "Services", href: "/services" },
+    { label: "About", href: "/about" },
+    { label: "Projects", href: "/projects" },
+    { label: "Contact", href: "/contact" },
   ],
   services: [
     {
@@ -77,21 +78,62 @@ export const siteConfig = {
       category: "METAL WORK",
       title: "Precision metal components",
       description: "Custom SS and MS cutting for fabrication and industrial applications.",
-      image: "",
+      image: "/images/metal-cut.svg",
     },
     {
       number: "02",
       category: "CUSTOM SIGNAGE",
       title: "Dimensional business letters",
       description: "3D acrylic and stainless-steel lettering for business identities.",
-      image: "",
+      image: "/images/signage-letters.svg",
     },
     {
       number: "03",
       category: "ILLUMINATED SIGNS",
       title: "LED display solutions",
       description: "Lightboxes and illuminated signage for storefront visibility.",
-      image: "",
+      image: "/images/lightbox-sign.svg",
+    },
+  ],
+  materials: [
+    "Stainless steel",
+    "Mild steel",
+    "Acrylic",
+    "MDF",
+    "Wood",
+    "Plywood",
+    "Leather",
+    "Fabric",
+  ],
+  principles: [
+    {
+      title: "Material-focused solutions",
+      text: "Each job starts with the sheet in front of us — metal, acrylic, wood, or craft materials — and the cut that material can hold.",
+    },
+    {
+      title: "Custom project requirements",
+      text: "Size, quantity, and finish are discussed up front so the work matches the drawing, the sample, or the idea you bring in.",
+    },
+    {
+      title: "Attention to finishing details",
+      text: "Edges, letterforms, and illuminated faces are treated as part of the job, not an afterthought.",
+    },
+  ],
+  process: [
+    {
+      number: "01",
+      title: "Share your idea",
+      text: "Tell us about the design, material, size, and quantity.",
+    },
+    {
+      number: "02",
+      title: "Discuss the details",
+      text: "We review requirements and clarify the work needed.",
+    },
+    {
+      number: "03",
+      title: "Move to production",
+      text: "Once the details are agreed, the project can move forward.",
     },
   ],
   about: {

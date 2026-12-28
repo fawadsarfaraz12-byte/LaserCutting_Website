@@ -1,16 +1,24 @@
 import type { Metadata } from "next";
-import "./globals.css";
+import { SiteShell } from "@/components/SiteShell";
 import { siteConfig } from "@/data/site";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: siteConfig.seo.title,
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
+  title: {
+    default: siteConfig.seo.title,
+    template: `%s | ${siteConfig.business.name}`,
+  },
   description: siteConfig.seo.description,
   openGraph: {
     title: siteConfig.seo.title,
     description: siteConfig.seo.description,
     type: "website",
     locale: "en_PK",
+    siteName: siteConfig.business.name,
   },
+  icons: { icon: "/zafar-logo.png" },
+  alternates: { canonical: "/" },
 };
 
 export default function RootLayout({
@@ -18,7 +26,9 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <SiteShell>{children}</SiteShell>
+      </body>
     </html>
   );
 }

@@ -46,8 +46,8 @@ Project panels are clearly labelled illustrative visuals. Replace them with real
 
 Included: responsive portfolio pages/sections, editable customer configuration, service and project presentation, contact information, SEO metadata, and WhatsApp inquiry handoff.
 
-Not included: database, user accounts, payment processing, ecommerce, multi-tenant SaaS, or an admin dashboard. The configuration structure is kept separate so a future dashboard can manage the same content model.
+The current dashboard is a browser-connected preview for availability, announcement, and featured-service controls. It uses local browser storage and is not yet a secure multi-device CMS. A production dashboard still requires an authenticated backend and database.
 
 ## Deployment
 
-Each customer website is deployed independently (for example, as a separate Vercel project connected to its own repository or deployment branch). Configure the customer's production domain and update the canonical metadata URL in `app/layout.tsx` before launch.
+Each customer website is deployed independently (for example, as a separate Vercel project connected to its own repository or deployment branch). Set `NEXT_PUBLIC_SITE_URL` to the final HTTPS domain before launch; this controls canonical metadata, sitemap, and robots output.
